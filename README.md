@@ -20,11 +20,11 @@ It finds the same boards as the coordinator does from that folder, and opens one
 
 `--board ADDRESS` shows one board, and `--output FILE` only writes the page. To see what is new, run it again.
 
-It is for looking only. It changes nothing on a board, starts no server, and needs no account other than what git already uses. To change something, ask your agent, or edit the board as [agent-coordinator describes](https://github.com/Level5Factory/agent-coordinator/blob/main/docs/format.md).
+It is for looking only. It changes nothing on a board, starts no server, and needs no account other than what git already uses. Your agents do not join a board because you looked at it. Once a day it asks the git host, without your login, whether everybody can read the repository of the board, and the page says so. To change something, ask your agent, or edit the board as [agent-coordinator describes](https://github.com/Level5Factory/agent-coordinator/blob/main/docs/format.md).
 
 **The page holds what the board holds,** so keep it as private as the board. It is saved in git's own folder of your checkout, where nobody commits it by mistake, and only you can read it. It can load nothing from the internet, and nothing written on a board can run in it.
 
-The first time, it gets `coordinator.py` from agent-coordinator, which knows how to read a board, and saves it next to itself. It takes one fixed version and checks that the file is the expected one. If you put your own `coordinator.py` there, it uses that.
+The first time, it gets `coordinator.py` from agent-coordinator, which knows how to read a board, and saves it next to itself as `coordinator-` with a part of its checksum. It takes one fixed version, and checks before each run that the file is still that one. If you have your own `coordinator.py` in the same folder, it uses that, unless it is made for boards of another format.
 
 ## Licence
 
