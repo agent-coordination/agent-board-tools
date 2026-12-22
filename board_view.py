@@ -134,7 +134,7 @@ class Page:
         c, b = self.c, self.board
         title, folded = self.title(w['subject'])
         if w['state'] == 'unreadable':
-            why = 'It ' + c.described(w)
+            why = 'It ' + c.described(b, w)
             self.looks.append(('No agent takes this work', '%s. %s' % (title, why)))
             return tag('article', tag('h4', esc(title)), self.text(folded), tag('p', esc(why)), class_='card odd')
         late, missing, marks = c.expired(w), c.missing(b, w) if w['state'] != 'done' else [], []
