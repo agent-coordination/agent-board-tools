@@ -1,0 +1,6 @@
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+# board_view.py saves its reader here
+/coordinator.py
