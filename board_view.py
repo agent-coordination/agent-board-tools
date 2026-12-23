@@ -325,7 +325,7 @@ def show(a):
         with tempfile.TemporaryDirectory(prefix='agent-board-') as folder:
             boards = [c.Board(p, os.path.join(folder, str(n)), lambda board: c.Me('nobody', 'nobody'), here)
                       for n, p in enumerate(known) if chosen in (None, p)]
-            with concurrent.futures.ThreadPoolExecutor(c.NEARBY) as pool:
+            with concurrent.futures.ThreadPoolExecutor(c.AT_ONCE) as pool:
                 list(pool.map(look, boards))
             save(path, page(c, boards).encode('utf-8', 'replace'))
     except c.Failed as e:
